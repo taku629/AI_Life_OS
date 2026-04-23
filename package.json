@@ -1,0 +1,31 @@
+{
+  "name": "ai-life-os-workspace",
+  "private": true,
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "dev": "npm --prefix hareru run dev",
+    "build": "npm --prefix hareru run build",
+    "start": "npm --prefix hareru run start",
+    "lint": "npm --prefix hareru run lint",
+    "tensei:dev": "npm --prefix tensei run dev",
+    "tensei:build": "npm --prefix tensei run build",
+    "tensei:lint": "npm --prefix tensei run lint",
+    "shachiku:dev": "npm --prefix shachiku run dev",
+    "shachiku:build": "npm --prefix shachiku run build",
+    "shachiku:lint": "npm --prefix shachiku run lint",
+    "kyomu:dev": "npm --prefix kyomu run dev",
+    "kyomu:build": "npm --prefix kyomu run build",
+    "kyomu:lint": "npm --prefix kyomu run lint",
+    "haijikan:dev": "npm --prefix haijikan run dev",
+    "haijikan:build": "npm --prefix haijikan run build",
+    "haijikan:lint": "npm --prefix haijikan run lint",
+    "tenshoku:dev": "npm --prefix tenshoku run dev",
+    "tenshoku:build": "npm --prefix tenshoku run build",
+    "tenshoku:lint": "npm --prefix tenshoku run lint",
+    "ningen:dev": "npm --prefix ningen run dev",
+    "ningen:build": "npm --prefix ningen run build",
+    "ningen:lint": "npm --prefix ningen run lint"
+  }
+}

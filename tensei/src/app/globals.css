@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+:root {
+  --gold: #f5c842;
+  --purple-deep: #1a0a2e;
+  --purple-mid: #2d1b69;
+  --purple-glow: #7c3aed;
+}
+
+body {
+  background: var(--purple-deep);
+  color: #f1f0ff;
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+}
+
+.glow-gold {
+  text-shadow: 0 0 20px rgba(245, 200, 66, 0.7), 0 0 40px rgba(245, 200, 66, 0.3);
+}
+
+.glow-purple {
+  box-shadow: 0 0 30px rgba(124, 58, 237, 0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+.card-isekai {
+  background: linear-gradient(135deg, rgba(45, 27, 105, 0.8) 0%, rgba(26, 10, 46, 0.9) 100%);
+  border: 1px solid rgba(124, 58, 237, 0.4);
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+}
+
+.btn-isekai {
+  background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
+  border: 1px solid rgba(255,255,255,0.2);
+  transition: all 0.2s ease;
+}
+
+.btn-isekai:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.5);
+}
+
+.btn-isekai:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.skill-badge {
+  background: linear-gradient(135deg, rgba(245, 200, 66, 0.2) 0%, rgba(245, 200, 66, 0.05) 100%);
+  border: 1px solid rgba(245, 200, 66, 0.4);
+  border-radius: 8px;
+  padding: 6px 14px;
+  color: #f5c842;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.rarity-SSR {
+  background: linear-gradient(90deg, #f5c842, #ff6b35, #f5c842);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 2s linear infinite;
+}
+
+@keyframes shimmer {
+  to { background-position: 200% center; }
+}
+
+.star-bg {
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.8) 0%, transparent 100%),
+    radial-gradient(1px 1px at 80% 10%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 50% 70%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 10% 80%, rgba(255,255,255,0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 60%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 35% 15%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 65% 85%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(2px 2px at 75% 40%, rgba(245, 200, 66, 0.4) 0%, transparent 100%),
+    radial-gradient(2px 2px at 25% 55%, rgba(124, 58, 237, 0.4) 0%, transparent 100%);
+}

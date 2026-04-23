@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Koe — 声だけ・5分・匿名</title>
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    :root {
+      --bg:      #0a0a12;
+      --surface: #13131f;
+      --border:  rgba(255,255,255,0.08);
+      --accent:  #7c6af7;
+      --accent2: #e879a0;
+      --text:    #e8e8f0;
+      --muted:   #64648a;
+      --danger:  #f87171;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans',
+                   'Yu Gothic', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(10,10,18,0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .tagline {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ===== MAIN ===== */
+    main {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      padding-top: 64px;
+    }
+
+    /* ===== TOPIC BOX ===== */
+    .topic-box {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 24px;
+      text-align: center;
+    }
+
+    .topic-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .topic-text {
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--text);
+    }
+
+    /* ===== ORBS / ANIMATION ===== */
+    .orb-container {
+      position: relative;
+      width: 180px;
+      height: 180px;
+    }
+
+    .orb {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 40%,
+        rgba(124,106,247,0.6), rgba(232,121,160,0.3) 60%, transparent);
+      filter: blur(2px);
+      transition: transform 0.3s ease;
+    }
+
+    .orb.pulse {
+      animation: orb-pulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes orb-pulse {
+      0%, 100% { transform: scale(1);    filter: blur(2px); }
+      50%       { transform: scale(1.12); filter: blur(4px); }
+    }
+
+    .orb-ring {
+      position: absolute;
+      inset: -12px;
+      border-radius: 50%;
+      border: 2px solid rgba(124,106,247,0.25);
+      animation: ring-spin 6s linear infinite;
+    }
+
+    @keyframes ring-spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .orb-ring::before {
+      content: '';
+      position: absolute;
+      top: -3px; left: 50%;
+      width: 8px; height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* ===== STATUS TEXT ===== */
+    .status {
+      font-size: 15px;
+      color: var(--muted);
+      text-align: center;
+      min-height: 24px;
+      transition: opacity 0.3s;
+    }
+
+    /* ===== TIMER ===== */
+    .timer {
+      font-size: 42px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -1px;
+    }
+
+    .timer.warning {
+      background: linear-gradient(135deg, #f97316, var(--danger));
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn-connect {
+      width: 100%;
+      padding: 18px;
+      border: none;
+      border-radius: 999px;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      color: white;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+
+    .btn-connect:hover:not(:disabled) {
+      opacity: 0.88;
+      transform: translateY(-2px);
+    }
+
+    .btn-connect:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      padding: 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      border: 1.5px solid var(--border);
+      background: transparent;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.05);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(124,106,247,0.1);
+    }
+
+    .btn-leave {
+      padding: 12px 28px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1.5px solid var(--danger);
+      background: transparent;
+      color: var(--danger);
+      transition: background 0.2s;
+    }
+
+    .btn-leave:hover {
+      background: rgba(248,113,113,0.1);
+    }
+
+    /* ===== MIC INDICATOR ===== */
+    .mic-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .mic-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      animation: mic-blink 1.2s ease-in-out infinite;
+    }
+
+    @keyframes mic-blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.3; }
+    }
+
+    /* ===== SCREENS ===== */
+    .screen { width: 100%; display: none; }
+    .screen.active { display: contents; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      text-align: center;
+      padding: 14px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Koe</div>
+  <div class="tagline">声だけ · 5分 · 匿名 · 消える</div>
+</header>
+
+<main>
+  <!-- 今日のお題 -->
+  <div class="topic-box">
+    <div class="topic-label">今日のお題</div>
+    <div class="topic-text" id="topicText">読み込み中...</div>
+  </div>
+
+  <!-- ORBアニメーション -->
+  <div class="orb-container">
+    <div class="orb" id="orb"></div>
+    <div class="orb-ring" id="orbRing"></div>
+  </div>
+
+  <!-- ステータス -->
+  <div class="status" id="status">準備できたら下のボタンを押してください</div>
+
+  <!-- タイマー（通話中のみ） -->
+  <div class="timer" id="timer" style="display:none">5:00</div>
+
+  <!-- 画面: 待機前 -->
+  <div class="screen active" id="screenReady">
+    <button class="btn-connect" id="btnConnect" onclick="connectFlow()">
+      🎙 話し相手を探す
+    </button>
+  </div>
+
+  <!-- 画面: 待機中 -->
+  <div class="screen" id="screenWaiting">
+    <button class="btn-secondary" onclick="cancelWait()" style="width:100%">
+      キャンセル
+    </button>
+  </div>
+
+  <!-- 画面: 通話中 -->
+  <div class="screen" id="screenCall">
+    <div class="mic-indicator">
+      <div class="mic-dot"></div>
+      <span>マイクON · 声だけで繋がっています</span>
+    </div>
+    <div class="btn-row" style="margin-top:16px">
+      <button class="btn-secondary" id="btnWantAgain" onclick="toggleWantAgain()">
+        🔁 また話したい
+      </button>
+      <button class="btn-leave" onclick="leaveCall()">
+        通話を終了
+      </button>
+    </div>
+  </div>
+
+  <!-- 画面: 終了後 -->
+  <div class="screen" id="screenEnd">
+    <button class="btn-connect" onclick="resetUI()">
+      もう一度探す
+    </button>
+  </div>
+</main>
+
+<!-- 非表示の audio 要素（リモート音声再生用） -->
+<audio id="remoteAudio" autoplay playsinline></audio>
+
+<footer>会話内容は保存されません · プロフィールなし · 名前なし</footer>
+
+<script>
+// ===== 状態 =====
+let ws = null;
+let pc = null;          // RTCPeerConnection
+let localStream = null;
+let myRole = null;      // "initiator" | "receiver"
+let wantAgain = false;
+let timerInterval = null;
+let secondsLeft = 300;
+
+const ICE_SERVERS = [
+  { urls: "stun:stun.l.google.com:19302" },
+  { urls: "stun:stun1.l.google.com:19302" },
+];
+
+// ===== 今日のお題を取得 =====
+async function loadTopic() {
+  try {
+    const res = await fetch("/api/topic");
+    const data = await res.json();
+    document.getElementById("topicText").textContent = data.topic;
+  } catch {
+    document.getElementById("topicText").textContent =
+      "最近、誰かに言えなかったモヤモヤはありますか？";
+  }
+}
+loadTopic();
+
+// ===== 画面切替 =====
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
+  const el = document.getElementById(id);
+  if (el) el.classList.add("active");
+}
+
+function setStatus(text) {
+  document.getElementById("status").textContent = text;
+}
+
+function setOrb(state) {
+  const orb = document.getElementById("orb");
+  orb.classList.toggle("pulse", state === "pulse");
+}
+
+// ===== タイマー =====
+function startTimer(seconds) {
+  secondsLeft = seconds;
+  const timerEl = document.getElementById("timer");
+  timerEl.style.display = "block";
+  updateTimerDisplay();
+
+  timerInterval = setInterval(() => {
+    secondsLeft--;
+    updateTimerDisplay();
+    if (secondsLeft <= 60) timerEl.classList.add("warning");
+    if (secondsLeft <= 0) {
+      clearInterval(timerInterval);
+      handleTimeout();
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(secondsLeft / 60);
+  const s = secondsLeft % 60;
+  document.getElementById("timer").textContent =
+    `${m}:${String(s).padStart(2, "0")}`;
+}
+
+function stopTimer() {
+  clearInterval(timerInterval);
+  document.getElementById("timer").style.display = "none";
+  document.getElementById("timer").classList.remove("warning");
+}
+
+// ===== マイク取得 =====
+async function getMic() {
+  localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+  return localStream;
+}
+
+// ===== WebSocket 接続 =====
+function connectWS() {
+  const proto = location.protocol === "https:" ? "wss" : "ws";
+  ws = new WebSocket(`${proto}://${location.host}/ws`);
+
+  ws.onopen  = () => {
+    ws.send(JSON.stringify({ type: "ready" }));
+  };
+
+  ws.onmessage = async (ev) => {
+    const msg = JSON.parse(ev.data);
+    await handleSignal(msg);
+  };
+
+  ws.onclose = () => {
+    if (pc) handlePartnerLeft();
+  };
+}
+
+// ===== シグナリング処理 =====
+async function handleSignal(msg) {
+  switch (msg.type) {
+
+    case "waiting":
+      setStatus("話し相手を探しています...");
+      setOrb("pulse");
+      showScreen("screenWaiting");
+      break;
+
+    case "matched":
+      myRole = msg.role;
+      setStatus("繋がりました！マイクをONにしています...");
+      await startCall(msg.role === "initiator");
+      setStatus("声で話してください（5分後に自動終了します）");
+      startTimer(300);
+      showScreen("screenCall");
+      setOrb("pulse");
+      break;
+
+    case "offer":
+      await pc.setRemoteDescription(new RTCSessionDescription(msg));
+      const answer = await pc.createAnswer();
+      await pc.setLocalDescription(answer);
+      send({ type: "answer", sdp: answer.sdp, type: answer.type });
+      break;
+
+    case "answer":
+      await pc.setRemoteDescription(new RTCSessionDescription(msg));
+      break;
+
+    case "ice":
+      if (msg.candidate) {
+        try {
+          await pc.addIceCandidate(new RTCIceCandidate(msg.candidate));
+        } catch {}
+      }
+      break;
+
+    case "timeout":
+      handleTimeout();
+      break;
+
+    case "partner_left":
+      handlePartnerLeft();
+      break;
+
+    case "reconnected":
+      setStatus("再接続しています...");
+      break;
+  }
+}
+
+// ===== 通話開始 =====
+async function startCall(isInitiator) {
+  try {
+    localStream = await getMic();
+  } catch {
+    setStatus("マイクへのアクセスが必要です。ブラウザの設定を確認してください。");
+    return;
+  }
+
+  pc = new RTCPeerConnection({ iceServers: ICE_SERVERS });
+
+  localStream.getTracks().forEach(track => pc.addTrack(track, localStream));
+
+  pc.ontrack = (ev) => {
+    const audio = document.getElementById("remoteAudio");
+    if (ev.streams[0]) audio.srcObject = ev.streams[0];
+  };
+
+  pc.onicecandidate = (ev) => {
+    if (ev.candidate) {
+      send({ type: "ice", candidate: ev.candidate.toJSON() });
+    }
+  };
+
+  if (isInitiator) {
+    const offer = await pc.createOffer();
+    await pc.setLocalDescription(offer);
+    send({ type: "offer", sdp: offer.sdp, type: offer.type });
+  }
+}
+
+// ===== タイムアウト処理 =====
+function handleTimeout() {
+  stopTimer();
+  cleanup();
+  setStatus("5分が経ちました。お疲れ様でした 🌙");
+  setOrb("");
+  showScreen("screenEnd");
+}
+
+// ===== 相手が退出 =====
+function handlePartnerLeft() {
+  stopTimer();
+  cleanup();
+  setStatus("相手が通話を終了しました");
+  setOrb("");
+  showScreen("screenEnd");
+}
+
+// ===== クリーンアップ =====
+function cleanup() {
+  if (pc) {
+    pc.close();
+    pc = null;
+  }
+  if (localStream) {
+    localStream.getTracks().forEach(t => t.stop());
+    localStream = null;
+  }
+  document.getElementById("remoteAudio").srcObject = null;
+  wantAgain = false;
+  document.getElementById("btnWantAgain").classList.remove("active");
+}
+
+// ===== 送信ヘルパー =====
+function send(data) {
+  if (ws && ws.readyState === WebSocket.OPEN) {
+    ws.send(JSON.stringify(data));
+  }
+}
+
+// ===== UI アクション =====
+async function connectFlow() {
+  document.getElementById("btnConnect").disabled = true;
+  setStatus("マイクの許可をリクエスト中...");
+  try {
+    await getMic();
+    localStream.getTracks().forEach(t => t.stop());
+    localStream = null;
+    connectWS();
+  } catch {
+    setStatus("マイクへのアクセスが許可されませんでした");
+    document.getElementById("btnConnect").disabled = false;
+  }
+}
+
+function cancelWait() {
+  send({ type: "leave" });
+  if (ws) ws.close();
+  ws = null;
+  resetUI();
+}
+
+function leaveCall() {
+  send({ type: "leave" });
+  stopTimer();
+  cleanup();
+  if (ws) { ws.close(); ws = null; }
+  setStatus("通話を終了しました");
+  setOrb("");
+  showScreen("screenEnd");
+}
+
+function toggleWantAgain() {
+  wantAgain = !wantAgain;
+  document.getElementById("btnWantAgain").classList.toggle("active", wantAgain);
+  if (wantAgain) send({ type: "want_again" });
+}
+
+function resetUI() {
+  setStatus("準備できたら下のボタンを押してください");
+  document.getElementById("btnConnect").disabled = false;
+  setOrb("");
+  showScreen("screenReady");
+}
+</script>
+</body>
+</html>

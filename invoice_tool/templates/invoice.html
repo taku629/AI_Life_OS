@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+      font-size: 10pt;
+      color: #1a1a1a;
+      background: #fff;
+      padding: 20mm 18mm;
+    }
+
+    /* ===== タイトル ===== */
+    .doc-title {
+      text-align: center;
+      font-size: 20pt;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      margin-bottom: 8mm;
+      border-bottom: 3px solid #2c3e50;
+      padding-bottom: 4mm;
+    }
+
+    /* ===== メタ情報（番号・日付） ===== */
+    .meta-block {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 6mm;
+    }
+
+    .meta-table {
+      border-collapse: collapse;
+    }
+
+    .meta-table td {
+      padding: 1.5mm 3mm;
+      font-size: 9pt;
+    }
+
+    .meta-table .label {
+      color: #555;
+    }
+
+    /* ===== 宛先＋発行者 2カラムレイアウト ===== */
+    .parties {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8mm;
+    }
+
+    .client-block {
+      width: 55%;
+    }
+
+    .sender-block {
+      width: 42%;
+      text-align: right;
+    }
+
+    .client-name {
+      font-size: 14pt;
+      font-weight: 700;
+      border-bottom: 2px solid #1a1a1a;
+      padding-bottom: 1mm;
+      margin-bottom: 2mm;
+    }
+
+    .client-sub {
+      font-size: 9pt;
+      color: #444;
+    }
+
+    .sender-block p {
+      font-size: 9pt;
+      line-height: 1.7;
+      color: #333;
+    }
+
+    .sender-name {
+      font-size: 12pt;
+      font-weight: 700;
+      margin-bottom: 1mm;
+    }
+
+    /* ===== ロゴ ===== */
+    .sender-logo {
+      max-width: 120px;
+      max-height: 60px;
+      object-fit: contain;
+      margin-bottom: 2mm;
+    }
+
+    /* ===== 合計金額ハイライトボックス ===== */
+    .total-highlight {
+      background: #f0f4f8;
+      border: 2px solid #2c3e50;
+      border-radius: 4px;
+      text-align: center;
+      padding: 4mm 8mm;
+      margin-bottom: 6mm;
+    }
+
+    .total-highlight .label {
+      font-size: 9pt;
+      color: #555;
+      margin-bottom: 1mm;
+    }
+
+    .total-highlight .amount {
+      font-size: 20pt;
+      font-weight: 700;
+      color: #2c3e50;
+    }
+
+    .total-highlight .amount span.currency {
+      font-size: 13pt;
+    }
+
+    /* ===== 品目テーブル ===== */
+    .items-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 5mm;
+    }
+
+    .items-table th {
+      background: #2c3e50;
+      color: #fff;
+      padding: 2.5mm 3mm;
+      font-size: 9pt;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .items-table td {
+      padding: 2.5mm 3mm;
+      border-bottom: 1px solid #ddd;
+      font-size: 9pt;
+      vertical-align: middle;
+    }
+
+    .items-table tr:nth-child(even) td {
+      background: #f9f9f9;
+    }
+
+    /* 混合税率なし（5列）*/
+    .items-table.single-tax .col-name     { width: 45%; }
+    .items-table.single-tax .col-qty      { width: 10%; text-align: center; }
+    .items-table.single-tax .col-unit     { width: 8%;  text-align: center; }
+    .items-table.single-tax .col-price    { width: 17%; text-align: right; }
+    .items-table.single-tax .col-subtotal { width: 20%; text-align: right; }
+
+    /* 混合税率あり（6列）*/
+    .items-table.mixed-tax .col-name     { width: 38%; }
+    .items-table.mixed-tax .col-qty      { width: 9%;  text-align: center; }
+    .items-table.mixed-tax .col-unit     { width: 7%;  text-align: center; }
+    .items-table.mixed-tax .col-taxrate  { width: 8%;  text-align: center; }
+    .items-table.mixed-tax .col-price    { width: 18%; text-align: right; }
+    .items-table.mixed-tax .col-subtotal { width: 20%; text-align: right; }
+
+    .tax-rate-badge {
+      display: inline-block;
+      background: #eef2ff;
+      border: 1px solid #a5b4fc;
+      border-radius: 2px;
+      padding: 0 1.5mm;
+      font-size: 8pt;
+      color: #3730a3;
+    }
+
+    /* ===== 小計・税額・合計エリア ===== */
+    .summary-block {
+      width: 50%;
+      margin-left: auto;
+      margin-bottom: 6mm;
+    }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .summary-table td {
+      padding: 2mm 3mm;
+      font-size: 9.5pt;
+    }
+
+    .summary-table .label {
+      color: #555;
+    }
+
+    .summary-table .value {
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .summary-table .total-row td {
+      background: #2c3e50;
+      color: #fff;
+      font-size: 11pt;
+      font-weight: 700;
+      padding: 3mm;
+    }
+
+    .summary-table .tax-row td {
+      font-size: 9pt;
+      color: #444;
+      border-bottom: 1px solid #eee;
+    }
+
+    /* ===== 備考 ===== */
+    .notes-block {
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      padding: 3mm 4mm;
+      margin-bottom: 6mm;
+    }
+
+    .notes-block .section-label {
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: #2c3e50;
+      margin-bottom: 1.5mm;
+    }
+
+    .notes-block p {
+      font-size: 8.5pt;
+      line-height: 1.7;
+      color: #444;
+      white-space: pre-line;
+    }
+
+    /* ===== 振込先 ===== */
+    .bank-block {
+      border: 1px solid #2c3e50;
+      border-radius: 4px;
+      padding: 3mm 4mm;
+    }
+
+    .bank-block .section-label {
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: #2c3e50;
+      margin-bottom: 1.5mm;
+    }
+
+    .bank-block p {
+      font-size: 9pt;
+      line-height: 1.8;
+    }
+
+    /* ===== インボイス登録番号 ===== */
+    .invoice-number-tag {
+      display: inline-block;
+      background: #e8f0fe;
+      border: 1px solid #4a90d9;
+      border-radius: 3px;
+      padding: 0.5mm 2mm;
+      font-size: 8pt;
+      color: #1a4fa0;
+      margin-top: 1.5mm;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- タイトル -->
+  <div class="doc-title">{{ doc_type_label }}</div>
+
+  <!-- 番号・日付 -->
+  <div class="meta-block">
+    <table class="meta-table">
+      <tr>
+        <td class="label">書類番号:</td>
+        <td>No. {{ doc_number }}</td>
+      </tr>
+      <tr>
+        <td class="label">発行日:</td>
+        <td>{{ issue_date }}</td>
+      </tr>
+      {% if is_invoice and due_date %}
+      <tr>
+        <td class="label">お支払期限:</td>
+        <td>{{ due_date }}</td>
+      </tr>
+      {% endif %}
+      {% if not is_invoice and valid_until %}
+      <tr>
+        <td class="label">有効期限:</td>
+        <td>{{ valid_until }}</td>
+      </tr>
+      {% endif %}
+    </table>
+  </div>
+
+  <!-- 宛先 + 発行者 -->
+  <div class="parties">
+    <div class="client-block">
+      {% if client.company %}
+      <div class="client-sub">{{ client.company }}</div>
+      {% if client.department %}
+      <div class="client-sub">{{ client.department }}</div>
+      {% endif %}
+      {% endif %}
+      <div class="client-name">{{ client.name }} {{ client.honorific }}</div>
+    </div>
+
+    <div class="sender-block">
+      {% if logo_data_url %}
+      <div>
+        <img class="sender-logo" src="{{ logo_data_url }}" alt="ロゴ">
+      </div>
+      {% endif %}
+      <p class="sender-name">{{ sender.business_name }}</p>
+      <p>{{ sender.postal_code }}</p>
+      <p>{{ sender.address }}</p>
+      <p>TEL: {{ sender.tel }}</p>
+      <p>{{ sender.email }}</p>
+      {% if invoice_registration_number %}
+      <div class="invoice-number-tag">適格請求書発行事業者番号: {{ invoice_registration_number }}</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- 合計金額ハイライト -->
+  <div class="total-highlight">
+    <div class="label">{% if is_invoice %}ご請求金額（税込）{% else %}お見積金額（税込）{% endif %}</div>
+    <div class="amount"><span class="currency">¥</span> {{ total | number_format }}</div>
+  </div>
+
+  <!-- 品目テーブル -->
+  <table class="items-table {% if is_mixed_tax %}mixed-tax{% else %}single-tax{% endif %}">
+    <thead>
+      <tr>
+        <th class="col-name">品目・内容</th>
+        <th class="col-qty">数量</th>
+        <th class="col-unit">単位</th>
+        {% if is_mixed_tax %}
+        <th class="col-taxrate">税率</th>
+        {% endif %}
+        <th class="col-price">単価</th>
+        <th class="col-subtotal">小計</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in items %}
+      <tr>
+        <td class="col-name">{{ item.name }}</td>
+        <td class="col-qty">{{ item.quantity }}</td>
+        <td class="col-unit">{{ item.unit }}</td>
+        {% if is_mixed_tax %}
+        <td class="col-taxrate">
+          <span class="tax-rate-badge">{{ item.tax_rate_pct }}%</span>
+        </td>
+        {% endif %}
+        <td class="col-price">¥ {{ item.unit_price | number_format }}</td>
+        <td class="col-subtotal">¥ {{ item.subtotal | number_format }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <!-- 小計・税・合計 -->
+  <div class="summary-block">
+    <table class="summary-table">
+      <tr>
+        <td class="label">小計</td>
+        <td class="value">¥ {{ subtotal | number_format }}</td>
+      </tr>
+      {% for t in tax_breakdown %}
+      <tr class="tax-row">
+        {% if is_mixed_tax %}
+        <td class="label">消費税（{{ t.rate_pct }}%）対象: ¥{{ t.base | number_format }}</td>
+        {% else %}
+        <td class="label">消費税（{{ t.rate_pct }}%）</td>
+        {% endif %}
+        <td class="value">¥ {{ t.tax | number_format }}</td>
+      </tr>
+      {% endfor %}
+      <tr class="total-row">
+        <td class="label">合計（税込）</td>
+        <td class="value">¥ {{ total | number_format }}</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- 備考 -->
+  {% if notes %}
+  <div class="notes-block">
+    <div class="section-label">備考</div>
+    <p>{{ notes }}</p>
+  </div>
+  {% endif %}
+
+  <!-- 振込先 -->
+  {% if bank_info and bank_info.bank %}
+  <div class="bank-block">
+    <div class="section-label">お振込先</div>
+    <p>
+      {{ bank_info.bank }} {{ bank_info.branch }}
+      {{ bank_info.account_type }}　{{ bank_info.account_number }}
+      口座名義: {{ bank_info.account_holder }}
+    </p>
+  </div>
+  {% endif %}
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "doc_number": "2026-001",
+  "issue_date": "2026年4月11日",
+  "due_date": "2026年4月30日",
+  "tax_rate": 0.10,
+  "invoice_registration_number": "T1234567890123",
+  "client": {
+    "company": "株式会社サンプル",
+    "department": "総務部",
+    "name": "山田 太郎",
+    "honorific": "御中"
+  },
+  "sender": {
+    "name": "田中 一郎",
+    "business_name": "フリーランスエンジニア 田中一郎",
+    "postal_code": "〒150-0001",
+    "address": "東京都渋谷区神宮前1-1-1",
+    "tel": "090-1234-5678",
+    "email": "ichiro@example.com"
+  },
+  "items": [
+    {
+      "name": "Webシステム開発（フロントエンド実装）",
+      "quantity": 1,
+      "unit": "式",
+      "unit_price": 150000
+    },
+    {
+      "name": "インフラ構築（AWS設計・構築）",
+      "quantity": 1,
+      "unit": "式",
+      "unit_price": 80000
+    },
+    {
+      "name": "保守・運用サポート（月次）",
+      "quantity": 3,
+      "unit": "時間",
+      "unit_price": 10000
+    }
+  ],
+  "notes": "・お支払いは請求書記載の口座へお振込みください。\n・振込手数料はご負担をお願いいたします。\n・ご不明な点はメールにてご連絡ください。",
+  "bank_info": {
+    "bank": "○○銀行",
+    "branch": "渋谷支店",
+    "account_type": "普通",
+    "account_number": "1234567",
+    "account_holder": "タナカ イチロウ"
+  }
+}
