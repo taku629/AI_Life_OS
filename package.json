@@ -5,13 +5,12 @@
     "node": ">=20.9.0"
   },
   "scripts": {
-    "dev": "npm --prefix hareru run dev",
-    "build": "npm --prefix hareru run build",
-    "start": "npm --prefix hareru run start",
-    "lint": "npm --prefix hareru run lint",
     "tensei:dev": "npm --prefix tensei run dev",
     "tensei:build": "npm --prefix tensei run build",
     "tensei:lint": "npm --prefix tensei run lint",
+    "nigekiri:dev": "npm --prefix nigekiri run dev",
+    "nigekiri:build": "npm --prefix nigekiri run build",
+    "nigekiri:lint": "npm --prefix nigekiri run lint",
     "shachiku:dev": "npm --prefix shachiku run dev",
     "shachiku:build": "npm --prefix shachiku run build",
     "shachiku:lint": "npm --prefix shachiku run lint",
